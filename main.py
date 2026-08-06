@@ -35,3 +35,9 @@ async def get_job_title(input_data: SkillsInput):
     skills_list = input_data.skills  # Extract the skills from the request body
     predicted_title = predict_job_title(skills_list)  # Predict the job title
     return {"predicted_job_title": predicted_title}
+
+@app.get("/healthz")
+async def healthz():
+    return {
+        "status": "ok"
+    }
